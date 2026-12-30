@@ -1,0 +1,28 @@
+Mở Core/Src/stm32f4xx_it.c. Thêm ở vùng USER CODE includes:
+
+#include "chess_io.h"
+extern UART_HandleTypeDef huart1;
+
+USART1_IRQHandler phải gọi đúng một lần:
+
+void USART1_IRQHandler(void)
+{
+    HAL_UART_IRQHandler(&huart1);
+}
+
+DMA2_Stream6_IRQHandler phải gọi đúng một lần:
+
+void DMA2_Stream6_IRQHandler(void)
+{
+    ChessIO_LED_DMA_IRQHandler();
+}
+
+Nếu đã có hàm cùng tên, sửa thân hàm, không tạo thêm hàm trùng.
+Không gọi HAL_DMA_IRQHandler trên một DMA handle khác ở Stream6 này.
+Chỉ áp dụng STM32F411. Không dùng firmware này cho STM32F103.
+chess_io.c tự cấu hình TIM1/DMA và PA9/PA10; không cấu hình TIM1 trùng ở CubeMX.
+Nếu regenerate CubeMX sau khi tích hợp, kiểm tra lại IRQ wrapper và GPIO PA8.
+
+Bản PA8: xóa lời gọi ChessIO_LED_DMA_IRQHandler khỏi DMA1_Stream7_IRQHandler cũ.
+Chân dữ liệu: PA8 -> LV4 của module; HV4 -> DIN LED đầu tiên.
+Module LV=3.3V, HV=5V; GND chung STM32/module/nguồn LED.

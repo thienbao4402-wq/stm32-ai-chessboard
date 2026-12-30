@@ -1,0 +1,55 @@
+# Local development and credentials
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.bak
+*~
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Python environments and tests
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Local play, exports and calibration backups
+van_co.json
+van_co_virtual.json
+*.pgn
+*.backup.json
+*.before_*
+*.yellow_pending
+*.log
+# CubeIDE outputs and local workspace data
+.metadata/
+.settings/
+*.launch
+Debug/
+Release/
+build_uart/
+build/
+*.o
+*.d
+*.a
+*.su
+*.elf
+*.hex
+*.bin
+*.list
+*.map
+*.cyclo

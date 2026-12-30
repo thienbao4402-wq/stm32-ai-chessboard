@@ -1,0 +1,5 @@
+# Preserve exact source bytes, including native project line endings.
+* -text
+*.jpg binary
+*.png binary
+*.mp4 binary
